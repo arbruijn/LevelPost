@@ -704,13 +704,13 @@ namespace LevelPost
         {
             string filename = LvlFile.Text;
             SaveObjBtn.IsEnabled = false;
-            new Task(() => {
-                var outName = Path.ChangeExtension(filename, "obj");
+            //new Task(() => {
+                var outName = Path.ChangeExtension(filename, "fbx");
                 AddMessage(null);
                 AddMessage("Exporting level mesh from " + filename + " to " + outName);
+                    LevelSaveObj.SaveObj(filename, outName, AddMessage);
                 try
                 {
-                    LevelSaveObj.SaveObj(filename, outName, AddMessage);
                 }
                 catch (Exception ex)
                 {
@@ -723,7 +723,7 @@ namespace LevelPost
                     SaveObjBtn.IsEnabled = true;
                     AddMessage("Exporting level mesh done");
                 });
-            }).Start();
+            //}).Start();
         }
 
         private void TexPointPx_PreviewTextInput(object sender, TextCompositionEventArgs e)
